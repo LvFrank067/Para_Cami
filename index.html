@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Cami</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      color: white;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      background-color: #333;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      max-width: 90%;
+      position: relative;
+      z-index: 10;
+    }
+
+    .envelope-container {
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .envelope {
+      width: 300px;
+      height: 200px;
+      background: linear-gradient(to bottom right, #ffffff, #f0f0f0);
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      border: 1px solid #e0e0e0;
+    }
+
+    .heart {
+      color: #ff004f;
+      font-size: 80px;
+      animation: pulse 1.5s infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .wing {
+      position: absolute;
+      background-color: #f8f8f8;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), inset 0 -2px 5px rgba(255, 255, 255, 0.5);
+      z-index: 0;
+      opacity: 0.95;
+      transition: transform 0.3s ease-out;
+    }
+
+    .wing-left {
+      width: 160px;
+      height: 100px;
+      top: 50%;
+      left: -120px;
+      transform: translateY(-50%) rotate(15deg);
+      border-radius: 50% 10% 50% 10% / 60% 10% 60% 10%;
+      transform-origin: 100% 50%;
+    }
+
+    .wing-right {
+      width: 160px;
+      height: 100px;
+      top: 50%;
+      right: -120px;
+      transform: translateY(-50%) rotate(-15deg);
+      border-radius: 10% 50% 10% 50% / 10% 60% 10% 60%;
+      transform-origin: 0% 50%;
+    }
+
+    .envelope-container:hover .wing-left {
+      transform: translateY(-50%) rotate(10deg);
+    }
+
+    .envelope-container:hover .wing-right {
+      transform: translateY(-50%) rotate(-10deg);
+    }
+
+    .input-group {
+      margin-top: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      color: #eee;
+    }
+
+    input[type="password"] {
+      width: calc(100% - 20px);
+      padding: 12px;
+      border: 1px solid #ff004f;
+      border-radius: 8px;
+      background-color: #222;
+      color: white;
+      text-align: center;
+    }
+
+    button {
+      background-color: #ff004f;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      margin-top: 20px;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover {
+      background-color: #e60045;
+      transform: translateY(-2px);
+    }
+
+    .video-container {
+      display: none;
+      margin-top: 30px;
+      max-width: 400px;
+      aspect-ratio: 9 / 16;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .video-container .video-box {
+      background: black;
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 0 25px rgba(255, 0, 79, 0.6);
+      border: 4px solid #ff004f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 500px;
+    }
+
+    .video-container video {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .letter {
+      display: none;
+      background-color: #222;
+      border: 2px solid #ff004f;
+      border-radius: 15px;
+      padding: 25px;
+      color: #fff;
+      font-size: 1.1em;
+      text-align: justify;
+      line-height: 1.6em;
+      margin-top: 20px;
+      box-shadow: 0 0 25px rgba(255, 0, 79, 0.6);
+      max-height: 80vh;
+      position: relative;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-content {
+      max-height: 65vh;
+      overflow-y: auto;
+      padding-right: 10px;
+    }
+
+    .letter-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .letter-content::-webkit-scrollbar-thumb {
+      background-color: #ff004f;
+      border-radius: 10px;
+    }
+    .letter-content::-webkit-scrollbar-track {
+      background-color: #333;
+      border-radius: 10px;
+    }
+
+    .hearts-animation-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .falling-heart {
+      position: absolute;
+      color: #ff004f;
+      font-size: 20px;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) scale(0.5); opacity: 0; }
+      10% { opacity: 1; transform: translateY(0px) scale(1); }
+      90% { opacity: 1; }
+      100% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .video-container .video-box {
+        height: 300px;
+      }
+      .letter {
+        font-size: 1em;
+        padding: 20px;
+      }
+      .letter-content {
+        max-height: 60vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-animation-container" id="hearts-container"></div>
+
+  <div class="container" id="main-content">
+    <div class="envelope-container" id="envelope-section">
+      <div class="envelope">
+        <span class="heart">❤️</span>
+      </div>
+      <div class="wing wing-left"></div>
+      <div class="wing wing-right"></div>
+      <div class="input-group">
+        <label for="password-input">❤️ Ingresa la contraseña secreta:</label>
+        <input type="password" id="password-input" placeholder="cami" autocomplete="off">
+        <button id="unlock-button">Desbloquear carta</button>
+      </div>
+    </div>
+
+    <div class="video-container" id="video-section">
+      <div class="video-box">
+        <video id="mom-video" autoplay muted controls playsinline>
+          <source src="Video_Cami.mp4" type="video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+      </div>
+    </div>
+
+    <div class="letter" id="final-letter">
+      <h2 style="text-align:center; color:#ff004f;">Para la razón detrás de cada línea 💗</h2>
+      <div class="letter-content">
+        <p id="typed-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎵 Música romántica -->
+  <audio id="bg-music" src="WINTER BEAR - Taehyung (FMV) Sub español; Lyrics.mp3" preload="auto" loop></audio>
+
+  <script>
+    const unlockButton = document.getElementById('unlock-button');
+    const passwordInput = document.getElementById('password-input');
+    const envelopeSection = document.getElementById('envelope-section');
+    const videoSection = document.getElementById('video-section');
+    const heartsContainer = document.getElementById('hearts-container');
+    const video = document.getElementById('mom-video');
+    const finalLetter = document.getElementById('final-letter');
+    const typedText = document.getElementById('typed-text');
+    const bgMusic = document.getElementById('bg-music');
+    const SECRET_PASSWORD = 'cami';
+
+    const letterText = `Gracias por ser mi razón, mi calma y mi impulso.  
+Desde que llegaste, cada línea de código tiene tu nombre oculto entre sus letras.  
+Cada proyecto que inicio, cada idea que construyo, lleva un pedacito de ti,  
+porque tú eres la inspiración detrás de todo lo que creo. 
+Tú eres mi variable constante en un mundo de cambios, mi función favorita que siempre quiero llamar. 
+
+Cuando el mundo se vuelve confuso, pienso en ti… y todo vuelve a tener sentido.  
+Tú eres ese “if” que me da esperanza, el “while” que mantiene mis días en bucle de amor,  
+y el “return” que siempre me lleva de vuelta a ti, eres ese bug que nunca quiero arreglar.  
+
+Eres mi mejor diseño, el algoritmo más perfecto que la vida pudo escribir.  
+No hay error que me detenga si tú estás conmigo,  
+ni noche larga que no se vuelva luz con solo leer tus mensajes, eres mi depurador de tristezas. 
+Con cada sonrisa tuya, mi mundo se reinicia y todo cobra sentido.
+
+En cada tecla que presiono, en cada línea que escribo, estás tú.  
+Porque mi código favorito no se ejecuta en una pantalla,  
+se ejecuta en mi corazón cada vez que te pienso.
+Tú eres ese código que nunca quiero dejar de escribir, porque contigo, la vida es el proyecto más hermoso que jamás haya imaginado.
+Tú compilas mi felicidad y optimizas mi amor. Tú eres mi mejor versión, la que siempre quiero mejorar.  
+
+❤️ Eres mi proyecto más hermoso, mi código infinito, el código que compila mi corazón. ❤️
+TE AMO <3`;
+
+    unlockButton.addEventListener('click', () => {
+      const enteredPassword = passwordInput.value.trim().toLowerCase();
+      if (enteredPassword === SECRET_PASSWORD) {
+        envelopeSection.style.display = 'none';
+        videoSection.style.display = 'block';
+        startHeartAnimation();
+
+        // 🎵 Iniciar música de fondo
+        bgMusic.play().catch(() => {
+          console.log("El navegador bloqueó el autoplay. La música se activará al interactuar.");
+        });
+      } else {
+        alert('Contraseña incorrecta. ¡Inténtalo de nuevo!');
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    });
+
+    passwordInput.addEventListener('keypress', (event) => {
+      if (event.key === 'Enter') unlockButton.click();
+    });
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+      heartsContainer.appendChild(heart);
+      heart.addEventListener('animationend', () => heart.remove());
+    }
+
+    function startHeartAnimation() {
+      setInterval(createHeart, 200);
+    }
+
+    // Mostrar carta con efecto máquina de escribir
+    video.addEventListener('ended', () => {
+      videoSection.style.display = 'none';
+      finalLetter.style.display = 'block';
+      typeWriterEffect(letterText, typedText, 40);
+    });
+
+    function typeWriterEffect(text, element, speed) {
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          element.parentElement.scrollTop = element.parentElement.scrollHeight;
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+      type();
+    }
+  </script>
+</body>
+</html>
